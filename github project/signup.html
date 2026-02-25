@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Portal | Login & Signup</title>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --card-bg: #161616;
+            --accent-color: #ffffff;
+            --text-gray: #a0a0a0;
+            --border: #333333;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: white;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            width: 900px;
+            height: 550px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Motivation Sidebar */
+        .sidebar {
+            flex: 1;
+            padding: 40px;
+            background: linear-gradient(135deg, #111 0%, #000 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-right: 1px solid var(--border);
+        }
+
+        .quote-box {
+            font-style: italic;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .quote-author {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Form Section */
+        .form-section {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h2 { margin-bottom: 20px; font-weight: 600; }
+
+        .input-group { margin-bottom: 20px; }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            color: var(--text-gray);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            background: #222;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: white;
+            box-sizing: border-box;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        input:focus { border-color: var(--accent-color); }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent-color);
+            color: black;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        button:hover { opacity: 0.9; }
+
+        .toggle-link {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            text-align: center;
+            color: var(--text-gray);
+        }
+
+        .toggle-link span {
+            color: white;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="sidebar">
+        <div class="quote-box" id="quote-text">
+            "The secret of getting ahead is getting started."
+        </div>
+        <div class="quote-author" id="quote-author">— Mark Twain</div>
+    </div>
+
+    <div class="form-section">
+        <div id="login-form">
+            <h2>Welcome Back</h2>
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="email@study.com">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" placeholder="••••••••">
+            </div>
+            <button>Sign In</button>
+            <div class="toggle-link">
+                Don't have an account? <span onclick="toggleForms()">Sign up for free</span>
+            </div>
+        </div>
+
+        <div id="signup-form" class="hidden">
+            <h2>Start Your Journey</h2>
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" placeholder="John Doe">
+            </div>
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="email@study.com">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" placeholder="••••••••">
+            </div>
+            <button>Create Account</button>
+            <div class="toggle-link">
+                Already a member? <span onclick="toggleForms()">Log in here</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Toggle between Login and Signup
+    function toggleForms() {
+        document.getElementById('login-form').classList.toggle('hidden');
+        document.getElementById('signup-form').classList.toggle('hidden');
+    }
+
+    // Motivational Quote Rotation
+    const quotes = [
+        { text: "The secret of getting ahead is getting started.", author: "Mark Twain" },
+        { text: "It always seems impossible until it's done.", author: "Nelson Mandela" },
+        { text: "Don't let what you cannot do interfere with what you can do.", author: "John Wooden" },
+        { text: "The expert in anything was once a beginner.", author: "Helen Hayes" },
+        { text: "Your talent determines what you can do. Your motivation determines how much you are willing to do.", author: "Lou Holtz" }
+    ];
+
+    let quoteIndex = 0;
+    function rotateQuote() {
+        quoteIndex = (quoteIndex + 1) % quotes.length;
+        document.getElementById('quote-text').innerText = `"${quotes[quoteIndex].text}"`;
+        document.getElementById('quote-author').innerText = `— ${quotes[quoteIndex].author}`;
+    }
+
+    // Change quote every 10 seconds
+    setInterval(rotateQuote, 10000);
+</script>
+
+</body>
+</html>
